@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruta de Tardebuena</title>
+<meta name="description" content="Vota los bares de la ruta de Tardebuena en Yepes.">
+<meta name="theme-color" content="#0d3b31">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tardebuena">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="cana" viewBox="0 0 32 40">
+    <path class="cerveza" d="M6.6 13h18.8L23.4 36H8.6z"/>
+    <path class="espuma" d="M5 13c-2-5 2-8 5-6 2-4 9-4 11 0 4-2 8 2 6 6z"/>
+    <path class="vaso" d="M5 5l3 32h16l3-32" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<p id="aviso-demo" class="demo" hidden>Modo demo: los votos no se comparten</p>
+<header>
+  <p>Yepes, 2026</p>
+  <h1>Ruta de Tardebuena</h1>
+</header>
+
+<main>
+  <section id="entrada" hidden>
+    <div class="servilleta">
+      <div id="instalar" hidden>
+        <h2>Primero, ponla en tu pantalla de inicio</h2>
+        <p id="instalar-texto"></p>
+        <button id="instalar-boton" class="secundario" type="button" hidden>Instalar</button>
+      </div>
+      <form id="form-nombre">
+        <label for="nombre">¿Cómo te llamas?</label>
+        <input id="nombre" maxlength="24" autocomplete="given-name" required>
+        <p id="error-nombre" class="error" role="alert"></p>
+        <button class="principal">Empezar la ruta</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="votar" hidden>
+    <p id="progreso" class="progreso"></p>
+    <ol id="bares"></ol>
+    <button id="cambiar-nombre" class="enlace" type="button"></button>
+  </section>
+
+  <section id="ranking" hidden></section>
+</main>
+
+<nav id="nav" hidden>
+  <button type="button" data-ver="votar">Votar</button>
+  <button type="button" data-ver="ranking">Ranking</button>
+</nav>
+
+<dialog id="hoja" aria-labelledby="hoja-titulo">
+  <form id="form-voto">
+    <div class="hoja-cabecera">
+      <h2 id="hoja-titulo"></h2>
+      <button id="cerrar" class="cerrar" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div id="notas"></div>
+    <label for="comentario">Comentario <span>(opcional)</span></label>
+    <textarea id="comentario" maxlength="140" rows="2"></textarea>
+    <p id="error-voto" class="error" role="alert"></p>
+    <button class="principal">Guardar voto</button>
+  </form>
+</dialog>
+<p id="toast" role="status"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

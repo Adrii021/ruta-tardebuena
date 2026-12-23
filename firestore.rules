@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 24 de diciembre de 2026, 18:00 en España = 17:00 UTC.
+    // Si cambias la hora, cámbiala también en docs/config.js
+    function rankingAbierto() {
+      return request.time >= timestamp.date(2026, 12, 24) + duration.value(17, 'h');
+    }
+
+    function nota(n) { return n is int && n >= 1 && n <= 5; }
+
+    function votoValido(v) {
+      return v.keys().hasOnly(['uid', 'nombre', 'bar', 'trato', 'pincho', 'ambiente', 'precio', 'comentario', 'fecha'])
+        && v.uid == request.auth.uid
+        && v.nombre is string && v.nombre.size() >= 1 && v.nombre.size() <= 24
+        && v.bar in ['cohete', 'casa-carmen', 'triple-a', 'los-galgos', 'la-destileria', 'los-palmeros', 'bienve']
+        && nota(v.trato) && nota(v.pincho) && nota(v.ambiente) && nota(v.precio)
+        && v.comentario is string && v.comentario.size() <= 140
+        && v.fecha == request.time;
+    }
+
+    // Un documento por persona y bar: volver a votar lo sobrescribe.
+    match /votos/{id} {
+      allow read: if request.auth != null
+        && (rankingAbierto() || resource.data.uid == request.auth.uid);
+      allow create, update: if request.auth != null
+        && id == request.auth.uid + '_' + request.resource.data.bar
+        && votoValido(request.resource.data);
+    }
+  }
+}
