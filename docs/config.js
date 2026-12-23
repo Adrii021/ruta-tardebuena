@@ -1,12 +1,11 @@
-// 1) Pega aquí los datos de tu proyecto de Firebase.
-//    Mientras pongan "PEGA_AQUI", la app funciona en modo demo.
+// 1) Datos del proyecto de Firebase (son públicos: los votos los protegen las reglas).
 export const firebaseConfig = {
-  apiKey: "PEGA_AQUI",
-  authDomain: "PEGA_AQUI",
-  projectId: "PEGA_AQUI",
-  storageBucket: "PEGA_AQUI",
-  messagingSenderId: "PEGA_AQUI",
-  appId: "PEGA_AQUI"
+  apiKey: "AIzaSyBzoSmL5R8SljiQBTVKpFifh8Jn2YnYRyg",
+  authDomain: "ruta-de-bares-2026.firebaseapp.com",
+  projectId: "ruta-de-bares-2026",
+  storageBucket: "ruta-de-bares-2026.firebasestorage.app",
+  messagingSenderId: "723606274305",
+  appId: "1:723606274305:web:e539c3526c53bc651d9b00"
 };
 
 // 2) Cuándo se abre el ranking (hora de España).

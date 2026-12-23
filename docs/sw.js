@@ -1,5 +1,5 @@
 // Guarda la app en el móvil para que abra aunque no haya cobertura.
-const CACHE = "ruta-2026-v1";
+const CACHE = "ruta-2026-v2";
 const ARCHIVOS = ["./", "estilo.css", "app.js", "datos.js", "config.js", "firebase-sdk.js", "caprasimo.woff2", "figtree.woff2", "manifest.webmanifest", "icono-192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
