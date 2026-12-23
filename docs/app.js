@@ -260,7 +260,7 @@ $("instalar-boton").addEventListener("click", async () => {
   await promesaInstalar.prompt();
   $("instalar").hidden = true;
 });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(console.warn);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(console.warn);
 
 /* ---------- Arranque ---------- */
 $("aviso-demo").hidden = !DEMO;
