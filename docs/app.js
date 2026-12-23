@@ -1,9 +1,9 @@
 import { APERTURA, BARES, CATEGORIAS } from "./config.js";
-import { crearDatos, calcularRanking, DEMO, DEMO_ABIERTO } from "./datos.js";
+import { crearDatos, calcularRanking, DEMO, DEMO_ABIERTO, PRUEBA } from "./datos.js";
 
 const $ = id => document.getElementById(id);
 const num = n => n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const abierto = () => DEMO_ABIERTO || Date.now() >= APERTURA.getTime();
+const abierto = () => DEMO_ABIERTO || PRUEBA || Date.now() >= APERTURA.getTime();
 function el(tag, props = {}, ...hijos) {
   const e = Object.assign(document.createElement(tag), props);
   e.append(...hijos.filter(h => h != null));
@@ -166,13 +166,15 @@ function cuentaAtras() {
   return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
 }
 
-let esperando = false;
+let esperando = false, denegado = false;
 function escuchar() {
   if (parar || esperando) return;
-  parar = datos.verTodos((v, cache) => { todos = v; deCache = !!cache; pintarRanking(); }, err => {
+  parar = datos.verTodos((v, cache) => { todos = v; deCache = !!cache; if (!cache) denegado = false; pintarRanking(); }, err => {
     // El reloj del móvil puede ir adelantado: el que manda es el del servidor.
     console.warn(err);
     parar = null; todos = null; esperando = true;
+    denegado = err?.code === "permission-denied";
+    pintarRanking();
     setTimeout(() => { esperando = false; pintarRanking(); }, 10000);
   });
 }
@@ -188,6 +190,12 @@ function pintarRanking() {
     return;
   }
   escuchar();
+  if (denegado) {
+    caja.replaceChildren(el("div", { className: "servilleta cerrado" },
+      el("h2", { textContent: "Ranking cerrado" }),
+      el("p", { textContent: "Firebase todavía no deja ver los votos. Se abrirá solo en cuanto sea la hora." })));
+    return;
+  }
   if (!todos || (deCache && !navigator.onLine)) {
     caja.replaceChildren(el("div", { className: "servilleta cerrado" },
       el("h2", { textContent: navigator.onLine ? "Contando votos…" : "Sin conexión" }),

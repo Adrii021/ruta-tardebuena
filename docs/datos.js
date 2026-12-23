@@ -4,6 +4,8 @@ import { firebaseConfig, BARES, CATEGORIAS } from "./config.js";
 const params = new URLSearchParams(location.search);
 export const DEMO = params.has("demo") || firebaseConfig.apiKey === "PEGA_AQUI";
 export const DEMO_ABIERTO = DEMO && params.has("abierto");
+// ?prueba quita solo la cuenta atrás de la pantalla: los votos los siguen cerrando las reglas de Firebase.
+export const PRUEBA = params.has("prueba");
 
 function crearDemo() {
   const CLAVE = "ruta-demo-votos";
